@@ -1,15 +1,6 @@
 /*
-Code Name: Arduino Bluetooth Control Car
-Code URI: https://circuitbest.com/category/arduino-projects/
-Author: Make DIY
-Author URI: https://circuitbest.com/author/admin/
-Description: This program is used to control a robot using an app
-that communicates with Arduino through a Bluetooth module.
-App URI: https://bit.ly/2BlMAea
-Version: 1.0
-License: Remixing or Changing this Thing is allowed. Commercial use is not allowed.
-
-Adapted for AGRITHAR Bluetooth Rover Subsystem (Arduino UNO #1)
+  AGRITHAR - Bluetooth Rover Control Subsystem
+  Arduino UNO #1
 
 Pin Connections:
   Pin  5 (in1) -> L298N IN1
@@ -160,3 +151,4 @@ void brakeOn() {
 void brakeOff() {
   // No electronic braking; motors coast to a stop
 }
+

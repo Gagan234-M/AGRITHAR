@@ -270,16 +270,7 @@ The following are potential improvements for future versions of the project. Non
 
 ---
 
-## Attribution
-
-The Bluetooth rover control firmware is based on the **Arduino Bluetooth Control Car** example by **Make DIY / CircuitBest**.
-
-- Code URI: https://circuitbest.com/category/arduino-projects/
-- Author URI: https://circuitbest.com/author/admin/
-- License: Remixing or Changing this Thing is allowed. Commercial use is not allowed.
-
----
-
 ## Acknowledgements
 
 Developed as a student project at **Siddaganga Institute of Technology** and presented at Technisium 2026, a national-level technical symposium.
+
