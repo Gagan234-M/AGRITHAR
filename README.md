@@ -1,4 +1,4 @@
-# AGRITHAR
+ï»¿# AGRITHAR
 
 A Bluetooth-controlled agricultural rover prototype that combines mobile-controlled movement, soil-moisture-triggered irrigation, and IoT-based environmental monitoring via Arduino IoT Cloud.
 
@@ -8,7 +8,7 @@ A Bluetooth-controlled agricultural rover prototype that combines mobile-control
 
 AGRITHAR is a student-built prototype developed to demonstrate how basic IoT and embedded systems techniques can be applied to agricultural field assistance. The rover is manually driven over a field using a Bluetooth mobile application. A separate soil-moisture-sensing subsystem independently controls a water pump based on soil condition. A third subsystem (NodeMCU ESP8266) reads temperature, humidity, and a gas sensor value, then streams this data to an Arduino IoT Cloud dashboard.
 
-The project was selected for the main round of **Smart India Hackathon 2025** through the internal hackathon at Siddaganga Institute of Technology.
+The project was presented at the internal hackathon for **Smart India Hackathon 2025** at Siddaganga Institute of Technology.
 
 ---
 
@@ -48,7 +48,7 @@ Soil Moisture Sensor (digital output)
 ```
 Arduino UNO #2 reads the digital output of the soil moisture sensor. If the sensor reads LOW (soil is dry), the relay is activated and the pump runs. If it reads HIGH (soil is wet), the relay is cut and the pump stops.
 
-![Soil Irrigation Circuit – Arduino UNO #2](docs/circuit_irrigation.png)
+![Soil Irrigation Circuit â€“ Arduino UNO #2](docs/circuit_irrigation.png)
 
 
 ### 3. Environmental Monitoring Subsystem (NodeMCU ESP8266)
@@ -66,7 +66,7 @@ DHT11 (Temp + Humidity)  MQ-series Sensor (Gas/Air Quality)
 ```
 The NodeMCU reads temperature and humidity from a DHT11 sensor and an analog gas reading from an MQ-series sensor. These values are pushed to four cloud variables (`temperature`, `humidity`, `airquality`, `message`) and displayed on the Arduino IoT Cloud dashboard.
 
-![Environmental Monitoring Circuit – NodeMCU ESP8266](docs/circuit_env_monitoring.png)
+![Environmental Monitoring Circuit â€“ NodeMCU ESP8266](docs/circuit_env_monitoring.png)
 
 
 ---
@@ -79,7 +79,7 @@ The NodeMCU reads temperature and humidity from a DHT11 sensor and an analog gas
 2. Directional buttons in the app send single-character commands over Bluetooth serial at 9600 baud.
 3. The HC-05 passes the character to Arduino UNO #1 via hardware Serial (pins 0/1).
 4. The Arduino reads the command in `loop()`, stops the motors, then calls the appropriate movement function.
-5. PWM values written to pins 5, 6, 10, and 11 control the L298N IN1–IN4 inputs, determining motor direction and speed.
+5. PWM values written to pins 5, 6, 10, and 11 control the L298N IN1â€“IN4 inputs, determining motor direction and speed.
 
 **Supported commands:**
 
@@ -90,9 +90,9 @@ The NodeMCU reads temperature and humidity from a DHT11 sensor and an analog gas
 | `G`     | Forward-left    | `I`     | Forward-right    |
 | `H`     | Back-left       | `J`     | Back-right       |
 | `S`     | Stop (brake)    |         |                  |
-| `0`–`9` | Speed 100–242   | `q`     | Speed 255 (max)  |
+| `0`â€“`9` | Speed 100â€“242   | `q`     | Speed 255 (max)  |
 
-The default speed is 204 (~80% PWM). Speed steps 0–9 and `q` adjust the PWM value from 100 to 255.
+The default speed is 204 (~80% PWM). Speed steps 0â€“9 and `q` adjust the PWM value from 100 to 255.
 
 An optional electronic braking routine (`brakeOn`) briefly short-drives all motor pins HIGH for `brakeTime` milliseconds when a Stop command is received, then cuts power.
 
@@ -108,7 +108,7 @@ An optional electronic braking routine (`brakeOn`) briefly short-drives all moto
 1. On startup, the NodeMCU connects to Wi-Fi using credentials from `arduino_secrets.h` and registers with Arduino IoT Cloud.
 2. In each `loop()` iteration, `ArduinoCloud.update()` is called first to maintain the cloud connection.
 3. The DHT11 is read via the DHT library (humidity and temperature). Values are assigned to the `humidity` and `temperature` cloud variables.
-4. The MQ-series sensor analog output is read from A0. The raw 10-bit value (0–1023) is assigned to the `airquality` cloud variable (type `CloudPercentage`).
+4. The MQ-series sensor analog output is read from A0. The raw 10-bit value (0â€“1023) is assigned to the `airquality` cloud variable (type `CloudPercentage`).
 5. A combined status string is built and assigned to the `message` cloud variable.
 6. All four variables are visible and updated in real time on the Arduino IoT Cloud dashboard.
 
@@ -141,24 +141,6 @@ An optional electronic braking routine (`brakeOn`) briefly short-drives all moto
 | Voltage regulator     | 1   | Steps down 12 V to 5 V / 3.3 V          |
 
 ---
-
-## Pin Connections
-
-For full wiring details refer to [`docs/wiring.md`](docs/wiring.md).
-
-**Quick reference:**
-
-| Subsystem | Signal | Arduino/NodeMCU Pin | Connected To |
-|-----------|--------|---------------------|--------------|
-| Rover     | IN1    | Pin 5 (PWM)         | L298N IN1 |
-| Rover     | IN2    | Pin 6 (PWM)         | L298N IN2 |
-| Rover     | IN3    | Pin 10 (PWM)        | L298N IN3 |
-| Rover     | IN4    | Pin 11 (PWM)        | L298N IN4 |
-| Rover     | Serial | Pin 0/1 (HW Serial) | HC-05 TX/RX |
-| Irrigation| Relay  | Pin 3 (OUTPUT)      | Relay IN |
-| Irrigation| Sensor | Pin 6 (INPUT)       | Soil sensor DO |
-| Env. Mon. | DHT11  | D2 / GPIO4          | DHT11 DATA |
-| Env. Mon. | Gas    | A0                  | MQ sensor AO |
 
 ---
 
@@ -196,7 +178,6 @@ AGRITHAR/
 |
 +-- docs/
 |   +-- architecture.png
-|   +-- wiring.md
 |
 +-- .gitignore
 ```
@@ -207,18 +188,18 @@ AGRITHAR/
 
 ### Rover Firmware (Arduino UNO #1)
 
-1. Wire the HC-05, L298N, and motors as described in [`docs/wiring.md`](docs/wiring.md).
+1. Wire the HC-05, L298N, and motors as shown in the circuit diagram above.
 2. Open `firmware/bluetooth_rover_control/bluetooth_rover_control.ino` in Arduino IDE.
 3. Select **Board: Arduino UNO** and the correct COM port.
 4. Upload the sketch.
 5. Pair your phone with the HC-05 (default PIN: `1234` or `0000`).
 6. Open a Bluetooth serial terminal or the compatible app (see `App URI` in the sketch header).
-7. Send movement commands (`F`, `B`, `L`, `R`, `S`, etc.) and speed commands (`0`–`9`, `q`).
+7. Send movement commands (`F`, `B`, `L`, `R`, `S`, etc.) and speed commands (`0`â€“`9`, `q`).
 
 ### Irrigation Firmware (Arduino UNO #2)
 
 1. Connect the soil moisture sensor DO pin to Arduino Pin 6 and the relay IN pin to Arduino Pin 3.
-2. Wire the relay to the water pump and power supply as described in [`docs/wiring.md`](docs/wiring.md).
+2. Wire the relay to the water pump and power supply as shown in the circuit diagram above.
 3. Open `firmware/soil_irrigation/soil_irrigation.ino` in Arduino IDE.
 4. Select **Board: Arduino UNO** and the correct COM port.
 5. Upload the sketch.
@@ -253,7 +234,7 @@ AGRITHAR/
 ## Limitations
 
 - Rover movement is entirely manual; there is no obstacle detection or autonomous navigation in the current firmware.
-- The DHT11 sensor has a typical accuracy of ±2°C and ±5% RH, which limits precision in field measurements.
+- The DHT11 sensor has a typical accuracy of Â±2Â°C and Â±5% RH, which limits precision in field measurements.
 - The MQ-series sensor provides a relative analog reading. It is not calibrated against a reference standard and does not produce a certified AQI measurement.
 - The soil moisture sensor uses a fixed digital threshold set by an onboard comparator potentiometer; no adaptive calibration is implemented in software.
 - The three subsystems operate independently; there is no inter-device communication between the two Arduino UNOs and the NodeMCU.
@@ -280,7 +261,11 @@ The following are potential improvements for future versions of the project. Non
 
 ## Acknowledgements
 
-Developed as a student project at **Siddaganga Institute of Technology** and selected for the main round of **Smart India Hackathon 2025** through the internal hackathon held at Siddaganga Institute of Technology.
+Developed as a student project at **Siddaganga Institute of Technology** and participated in the internal hackathon for **Smart India Hackathon 2025** at Siddaganga Institute of Technology.
+
+
+
+
 
 
 
