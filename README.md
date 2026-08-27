@@ -1,4 +1,4 @@
-# AGRITHAR
+ï»¿# AGRITHAR
 
 A Bluetooth-controlled agricultural rover prototype that combines mobile-controlled movement, soil-moisture-triggered irrigation, and IoT-based environmental monitoring via Arduino IoT Cloud.
 
@@ -71,7 +71,7 @@ The NodeMCU reads temperature and humidity from a DHT11 sensor and an analog gas
 2. Directional buttons in the app send single-character commands over Bluetooth serial at 9600 baud.
 3. The HC-05 passes the character to Arduino UNO #1 via hardware Serial (pins 0/1).
 4. The Arduino reads the command in `loop()`, stops the motors, then calls the appropriate movement function.
-5. PWM values written to pins 5, 6, 10, and 11 control the L298N IN1–IN4 inputs, determining motor direction and speed.
+5. PWM values written to pins 5, 6, 10, and 11 control the L298N IN1â€“IN4 inputs, determining motor direction and speed.
 
 **Supported commands:**
 
@@ -82,9 +82,9 @@ The NodeMCU reads temperature and humidity from a DHT11 sensor and an analog gas
 | `G`     | Forward-left    | `I`     | Forward-right    |
 | `H`     | Back-left       | `J`     | Back-right       |
 | `S`     | Stop (brake)    |         |                  |
-| `0`–`9` | Speed 100–242   | `q`     | Speed 255 (max)  |
+| `0`â€“`9` | Speed 100â€“242   | `q`     | Speed 255 (max)  |
 
-The default speed is 204 (~80% PWM). Speed steps 0–9 and `q` adjust the PWM value from 100 to 255.
+The default speed is 204 (~80% PWM). Speed steps 0â€“9 and `q` adjust the PWM value from 100 to 255.
 
 An optional electronic braking routine (`brakeOn`) briefly short-drives all motor pins HIGH for `brakeTime` milliseconds when a Stop command is received, then cuts power.
 
@@ -100,7 +100,7 @@ An optional electronic braking routine (`brakeOn`) briefly short-drives all moto
 1. On startup, the NodeMCU connects to Wi-Fi using credentials from `arduino_secrets.h` and registers with Arduino IoT Cloud.
 2. In each `loop()` iteration, `ArduinoCloud.update()` is called first to maintain the cloud connection.
 3. The DHT11 is read via the DHT library (humidity and temperature). Values are assigned to the `humidity` and `temperature` cloud variables.
-4. The MQ-series sensor analog output is read from A0. The raw 10-bit value (0–1023) is assigned to the `airquality` cloud variable (type `CloudPercentage`).
+4. The MQ-series sensor analog output is read from A0. The raw 10-bit value (0â€“1023) is assigned to the `airquality` cloud variable (type `CloudPercentage`).
 5. A combined status string is built and assigned to the `message` cloud variable.
 6. All four variables are visible and updated in real time on the Arduino IoT Cloud dashboard.
 
@@ -205,7 +205,7 @@ AGRITHAR/
 4. Upload the sketch.
 5. Pair your phone with the HC-05 (default PIN: `1234` or `0000`).
 6. Open a Bluetooth serial terminal or the compatible app (see `App URI` in the sketch header).
-7. Send movement commands (`F`, `B`, `L`, `R`, `S`, etc.) and speed commands (`0`–`9`, `q`).
+7. Send movement commands (`F`, `B`, `L`, `R`, `S`, etc.) and speed commands (`0`â€“`9`, `q`).
 
 ### Irrigation Firmware (Arduino UNO #2)
 
@@ -245,7 +245,7 @@ AGRITHAR/
 ## Limitations
 
 - Rover movement is entirely manual; there is no obstacle detection or autonomous navigation in the current firmware.
-- The DHT11 sensor has a typical accuracy of ±2°C and ±5% RH, which limits precision in field measurements.
+- The DHT11 sensor has a typical accuracy of Â±2Â°C and Â±5% RH, which limits precision in field measurements.
 - The MQ-series sensor provides a relative analog reading. It is not calibrated against a reference standard and does not produce a certified AQI measurement.
 - The soil moisture sensor uses a fixed digital threshold set by an onboard comparator potentiometer; no adaptive calibration is implemented in software.
 - The three subsystems operate independently; there is no inter-device communication between the two Arduino UNOs and the NodeMCU.
@@ -274,7 +274,9 @@ The following are potential improvements for future versions of the project. Non
 
 Developed as a student project at **Siddaganga Institute of Technology** and selected for the main round of **Smart India Hackathon 2025** through the internal hackathon held at Siddaganga Institute of Technology.
 
-![Smart India Hackathon 2025 – AGRITHAR Poster](docs/technisium_poster.png)
+
+
+
 
 
 
