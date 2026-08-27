@@ -1,0 +1,21 @@
+# Arduino IoT Cloud secrets - NEVER commit this file
+arduino_secrets.h
+firmware/environment_monitoring/arduino_secrets.h
+
+# Arduino build artifacts
+*.elf
+*.hex
+*.map
+build/
+*.o
+*.d
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+*.swp
+*~
