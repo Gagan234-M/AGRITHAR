@@ -12,6 +12,14 @@ The project was presented at the internal hackathon for **Smart India Hackathon 
 
 ---
 
+## Prototype
+
+![AGRITHAR Prototype – Live Demo at SIH 2025 Internal Hackathon](docs/prototype.jpg)
+
+*The AGRITHAR rover alongside the live Arduino IoT Cloud dashboard displaying real-time sensor readings during the internal hackathon at Siddaganga Institute of Technology.*
+
+---
+
 ## System Architecture
 
 ![AGRITHAR System Architecture](docs/architecture.png)
@@ -262,6 +270,8 @@ The following are potential improvements for future versions of the project. Non
 ## Acknowledgements
 
 Developed as a student project at **Siddaganga Institute of Technology** and participated in the internal hackathon for **Smart India Hackathon 2025** at Siddaganga Institute of Technology.
+
+
 
 
 
