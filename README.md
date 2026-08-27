@@ -8,7 +8,7 @@ A Bluetooth-controlled agricultural rover prototype that combines mobile-control
 
 AGRITHAR is a student-built prototype developed to demonstrate how basic IoT and embedded systems techniques can be applied to agricultural field assistance. The rover is manually driven over a field using a Bluetooth mobile application. A separate soil-moisture-sensing subsystem independently controls a water pump based on soil condition. A third subsystem (NodeMCU ESP8266) reads temperature, humidity, and a gas sensor value, then streams this data to an Arduino IoT Cloud dashboard.
 
-The project was presented at **Technisium 2026**, a national-level technical symposium at Siddaganga Institute of Technology.
+The project was selected for the main round of **Smart India Hackathon 2025** through the internal hackathon at Siddaganga Institute of Technology.
 
 ---
 
@@ -272,5 +272,10 @@ The following are potential improvements for future versions of the project. Non
 
 ## Acknowledgements
 
-Developed as a student project at **Siddaganga Institute of Technology** and presented at Technisium 2026, a national-level technical symposium.
+Developed as a student project at **Siddaganga Institute of Technology** and selected for the main round of **Smart India Hackathon 2025** through the internal hackathon held at Siddaganga Institute of Technology.
+
+![Smart India Hackathon 2025 – AGRITHAR Poster](docs/technisium_poster.png)
+
+
+
 
